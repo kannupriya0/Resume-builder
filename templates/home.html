@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Resume Builder — Create Professional Resumes{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <h1>Build a Resume That <span>Gets You Hired</span></h1>
+    <p>Create professional, ATS-optimized resumes in minutes. Free templates, real-time editing, and PDF export — all in one place.</p>
+    <div class="hero-btns">
+      <a href="{% url 'register' %}" class="btn btn-accent" style="padding:.75rem 2rem;font-size:1rem;">Create My Resume</a>
+      <a href="{% url 'login' %}" class="btn btn-outline" style="padding:.75rem 2rem;font-size:1rem;color:#fff;border-color:rgba(255,255,255,.4);">Sign In</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

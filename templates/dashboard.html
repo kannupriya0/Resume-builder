@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — Resume Builder{% endblock %}
+{% block content %}
+<div class="page-container">
+  <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;">
+    <div>
+      <h1>My Resumes</h1>
+      <p>Hello, {{ user.first_name|default:user.username }}. Manage and build your resumes below.</p>
+    </div>
+    <a href="{% url 'resume_create' %}" class="btn btn-primary">+ New Resume</a>
+  </div>
+
+  {% if resumes %}
+  <div class="resume-grid">
+    {% for resume in resumes %}
+    <div class="card resume-card">
+      <div class="resume-card-body">
+        <div class="resume-card-title">{{ resume.resume_title }}</div>
+        <div class="resume-card-meta">
+          Updated {{ resume.last_updated|date:"d M Y" }}<br>
+          {{ resume.educations.count }} education · {{ resume.experiences.count }} experience · {{ resume.skills.count }} skills
+        </div>
+        {% if resume.summary %}
+        <p style="font-size:.85rem;color:#64748b;margin-top:.75rem;line-height:1.5;">{{ resume.summary|truncatechars:100 }}</p>
+        {% endif %}
+      </div>
+      <div class="resume-card-actions">
+        <a href="{% url 'resume_edit' resume.pk %}" class="btn btn-outline btn-sm">Edit</a>
+        <a href="{% url 'resume_preview' resume.pk %}" class="btn btn-primary btn-sm">Preview</a>
+        <a href="{% url 'resume_pdf' resume.pk %}" class="btn btn-success btn-sm">PDF</a>
+        <a href="{% url 'resume_delete' resume.pk %}" class="btn btn-danger btn-sm">Delete</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state" style="padding:4rem;">
+    <p style="font-size:1.1rem;font-weight:600;color:#1e293b;margin-bottom:.5rem;">No resumes yet</p>
+    <p style="margin-bottom:1.5rem;">Create your first resume and start standing out.</p>
+    <a href="{% url 'resume_create' %}" class="btn btn-primary">Create First Resume</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

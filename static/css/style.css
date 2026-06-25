@@ -1,0 +1,126 @@
+/* ── Root tokens ─────────────────────────────────────── */
+:root {
+  --navy:   #1a2744;
+  --blue:   #2563eb;
+  --blue-lt:#eff6ff;
+  --accent: #f59e0b;
+  --grey:   #64748b;
+  --border: #e2e8f0;
+  --bg:     #f8fafc;
+  --white:  #ffffff;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: #1e293b; line-height: 1.6; }
+
+/* ── Navbar ──────────────────────────────────────────── */
+.navbar { background: var(--navy); padding: .9rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+.navbar-brand { color: #fff; font-size: 1.3rem; font-weight: 700; text-decoration: none; letter-spacing: -.02em; }
+.navbar-brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 1rem; align-items: center; }
+.nav-links a { color: rgba(255,255,255,.8); text-decoration: none; font-size: .9rem; transition: color .2s; }
+.nav-links a:hover { color: #fff; }
+.btn-nav { background: var(--blue); color: #fff !important; padding: .4rem 1rem; border-radius: 6px; }
+
+/* ── Buttons ─────────────────────────────────────────── */
+.btn { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1.2rem; border-radius: 7px; font-size: .9rem; font-weight: 500; cursor: pointer; border: none; text-decoration: none; transition: all .18s; }
+.btn-primary   { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-success   { background: #16a34a; color: #fff; }
+.btn-success:hover { background: #15803d; }
+.btn-danger    { background: #dc2626; color: #fff; }
+.btn-danger:hover  { background: #b91c1c; }
+.btn-outline   { background: transparent; border: 1.5px solid var(--border); color: var(--grey); }
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+.btn-sm { padding: .35rem .8rem; font-size: .82rem; }
+.btn-accent { background: var(--accent); color: #fff; }
+
+/* ── Cards ───────────────────────────────────────────── */
+.card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); }
+.card-header { padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.card-header h5 { font-size: 1rem; font-weight: 600; color: var(--navy); }
+.card-body { padding: 1.5rem; }
+
+/* ── Forms ───────────────────────────────────────────── */
+.form-control, .form-select {
+  width: 100%; padding: .6rem .9rem; border: 1.5px solid var(--border);
+  border-radius: 7px; font-size: .9rem; outline: none; transition: border-color .2s;
+  background: #fff;
+}
+.form-control:focus, .form-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+.form-label { font-size: .85rem; font-weight: 500; color: #475569; margin-bottom: .35rem; display: block; }
+.form-group { margin-bottom: 1.1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.invalid-feedback { color: #dc2626; font-size: .8rem; margin-top: .25rem; }
+
+/* ── Alerts ──────────────────────────────────────────── */
+.alert { padding: .75rem 1rem; border-radius: 7px; font-size: .9rem; margin-bottom: 1rem; }
+.alert-success { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+.alert-danger  { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.alert-info    { background: var(--blue-lt); color: var(--blue); border: 1px solid #bfdbfe; }
+
+/* ── Page layout ─────────────────────────────────────── */
+.page-container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+.page-header { margin-bottom: 2rem; }
+.page-header h1 { font-size: 1.7rem; font-weight: 700; color: var(--navy); }
+.page-header p  { color: var(--grey); margin-top: .3rem; }
+
+/* ── Dashboard grid ──────────────────────────────────── */
+.resume-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+.resume-card { display: flex; flex-direction: column; }
+.resume-card-body { flex: 1; padding: 1.4rem; }
+.resume-card-title { font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-bottom: .4rem; }
+.resume-card-meta  { font-size: .82rem; color: var(--grey); }
+.resume-card-actions { padding: .9rem 1.4rem; border-top: 1px solid var(--border); display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* ── Edit layout ─────────────────────────────────────── */
+.edit-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem; align-items: start; }
+.section-badge { display: inline-flex; align-items: center; gap: .4rem; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); background: var(--blue-lt); padding: .25rem .7rem; border-radius: 20px; margin-bottom: 1rem; }
+.item-list { display: flex; flex-direction: column; gap: .7rem; }
+.item-card { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: .9rem 1rem; display: flex; justify-content: space-between; align-items: flex-start; }
+.item-card-title { font-weight: 600; font-size: .9rem; color: var(--navy); }
+.item-card-sub   { font-size: .82rem; color: var(--grey); margin-top: .1rem; }
+.empty-state { text-align: center; padding: 2rem; color: var(--grey); font-size: .9rem; border: 1.5px dashed var(--border); border-radius: 8px; }
+
+/* ── Hero (home page) ────────────────────────────────── */
+.hero { min-height: calc(100vh - 60px); display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%); }
+.hero-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 1rem; }
+.hero-content h1 span { color: var(--accent); }
+.hero-content p { font-size: 1.15rem; color: rgba(255,255,255,.75); max-width: 520px; margin: 0 auto 2rem; }
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ── Auth pages ──────────────────────────────────────── */
+.auth-wrap { min-height: calc(100vh - 60px); display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.auth-card { background: #fff; border-radius: 14px; box-shadow: 0 8px 40px rgba(0,0,0,.1); padding: 2.5rem 2rem; width: 100%; max-width: 420px; }
+.auth-card h2 { font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: .3rem; }
+.auth-card p  { color: var(--grey); font-size: .9rem; margin-bottom: 1.8rem; }
+.auth-footer  { text-align: center; margin-top: 1.5rem; font-size: .88rem; color: var(--grey); }
+.auth-footer a { color: var(--blue); text-decoration: none; font-weight: 500; }
+
+/* ── Skill badges ────────────────────────────────────── */
+.skill-badge { display: inline-flex; align-items: center; gap: .5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: .4rem .8rem; font-size: .85rem; }
+.skill-level { font-size: .75rem; color: var(--grey); }
+
+/* ── Preview ─────────────────────────────────────────── */
+.preview-wrap { max-width: 800px; margin: 2rem auto; padding: 1rem; }
+.preview-actions { display: flex; gap: .75rem; justify-content: flex-end; margin-bottom: 1.2rem; }
+.resume-doc { background: #fff; border-radius: 8px; box-shadow: 0 2px 20px rgba(0,0,0,.1); padding: 3rem 3.5rem; min-height: 900px; }
+.resume-doc .rd-name { font-size: 2rem; font-weight: 800; color: var(--navy); }
+.resume-doc .rd-contact { color: var(--grey); font-size: .9rem; margin-top: .3rem; }
+.resume-doc .rd-section { margin-top: 2rem; }
+.resume-doc .rd-section-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--blue); border-bottom: 2px solid var(--blue); padding-bottom: .3rem; margin-bottom: 1rem; }
+.resume-doc .rd-item { margin-bottom: 1.2rem; }
+.resume-doc .rd-item-title { font-weight: 600; color: var(--navy); }
+.resume-doc .rd-item-sub { color: var(--grey); font-size: .88rem; }
+.resume-doc .rd-item-desc { margin-top: .4rem; font-size: .9rem; line-height: 1.7; }
+.rd-skills { display: flex; flex-wrap: wrap; gap: .6rem; }
+.rd-skill-chip { background: var(--blue-lt); color: var(--blue); border-radius: 20px; padding: .25rem .75rem; font-size: .85rem; font-weight: 500; }
+.rd-divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+@media (max-width: 768px) {
+  .edit-layout { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .resume-doc { padding: 2rem 1.5rem; }
+}
